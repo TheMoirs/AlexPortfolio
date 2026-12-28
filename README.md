@@ -56,15 +56,15 @@ Naming the repository `USERNAME.github.io` publishes it at
 
 ```
 index.html          the whole page — structure, styles and script
-assets/sheets/      the eleven A1 presentation sheets
-assets/photos/      the renders, diagrams and drawings, including the Year 4 projects
+assets/sheets/      the nineteen A1 presentation sheets
+assets/photos/      the renders and drawings shown beneath each sheet
 .nojekyll           tells GitHub Pages to serve the files as they are
 ```
 
 `.nojekyll` is a hidden file. If your file picker does not show it, upload the
 rest anyway — nothing here depends on it.
 
-The page is about 95 KB; the images are about 20 MB in total.
+The page is about 96 KB; the images are about 24 MB in total.
 
 ---
 
