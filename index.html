@@ -135,9 +135,12 @@ a{color:inherit}
 .fan figure{position:absolute; margin:0; border-radius:var(--radius-plate);
   overflow:hidden; background:var(--surface); box-shadow:var(--lift-card)}
 .fan img{width:100%; height:100%; object-fit:cover; object-position:top left}
-.fan .s3{inset:26% 32% 0 0;     z-index:1}
-.fan .s2{inset:13% 15% 12% 11%; z-index:2}
-.fan .s1{inset:0 0 25% 27%;     z-index:3}
+/* five sheets, latest in front: each steps down and left from the one before */
+.fan .s5{inset:46% 40% 0% 0%; z-index:1}
+.fan .s4{inset:34.5% 30% 11.5% 10%; z-index:2}
+.fan .s3{inset:23% 20% 23% 20%; z-index:3}
+.fan .s2{inset:11.5% 10% 34.5% 30%; z-index:4}
+.fan .s1{inset:0% 0% 46% 40%; z-index:5}
 
 .hero-under{display:grid; gap:clamp(18px,2.6vw,48px); grid-template-columns:minmax(0,1fr);
   margin-top:clamp(30px,5vh,62px);
@@ -253,8 +256,12 @@ a{color:inherit}
   /* one image deliberately played down sits in the narrower track */
   .ggrid.uneven{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
 }
-/* a matching set of three, such as upper floor plans, sits in one line */
-@media (min-width:620px){ .ggrid.thirds{grid-template-columns:repeat(3,minmax(0,1fr))} }
+/* a detail row of small images: one line, one shared height, never taller than 340px */
+.ggrid.detail + .ggrid.detail{margin-top:clamp(22px,2.6vw,34px)}
+@media (min-width:620px){
+  .ggrid.detail{display:flex; column-gap:clamp(14px,1.8vw,22px)}
+  .ggrid.detail .gfig{flex:var(--ratio,1) 1 0; min-width:0; max-width:calc(var(--ratio,1) * 340px)}
+}
 .gfig.span{grid-column:1/-1}
 .gfig{margin:0}
 .gfig figcaption{padding-top:10px; font-size:var(--text-small); color:var(--text-3)}
@@ -347,9 +354,11 @@ a{color:inherit}
 /* the boards settle in from underneath, furthest first */
 .fan figure{opacity:0; translate:0 34px; scale:.982;
   transition:opacity .95s var(--ease), translate .95s var(--ease), scale .95s var(--ease)}
-.hero.lit .fan .s3{opacity:1; translate:none; scale:1; transition-delay:.16s}
-.hero.lit .fan .s2{opacity:1; translate:none; scale:1; transition-delay:.28s}
-.hero.lit .fan .s1{opacity:1; translate:none; scale:1; transition-delay:.40s}
+.hero.lit .fan .s5{opacity:1; translate:none; scale:1; transition-delay:.16s}
+.hero.lit .fan .s4{opacity:1; translate:none; scale:1; transition-delay:.24s}
+.hero.lit .fan .s3{opacity:1; translate:none; scale:1; transition-delay:.32s}
+.hero.lit .fan .s2{opacity:1; translate:none; scale:1; transition-delay:.40s}
+.hero.lit .fan .s1{opacity:1; translate:none; scale:1; transition-delay:.48s}
 .hero .hero-under > *{opacity:0; transform:translateY(14px);
   transition:opacity .8s var(--ease), transform .8s var(--ease)}
 .hero.lit .hero-under > *{opacity:1; transform:none}
@@ -420,9 +429,11 @@ a{color:inherit}
         </div>
       </div>
       <div class="fan" aria-hidden="true">
-        <figure class="s3"><img src="assets/sheets/collage-c.webp" width="1000" height="707" alt=""></figure>
-        <figure class="s2"><img src="assets/sheets/collage-b.webp" width="1000" height="708" alt=""></figure>
-        <figure class="s1"><img src="assets/sheets/collage-a.webp" width="1000" height="706" alt=""></figure>
+        <figure class="s5"><img src="assets/sheets/collage-c.webp" width="1000" height="707" alt=""></figure>
+        <figure class="s4"><img src="assets/sheets/collage-b.webp" width="1000" height="708" alt=""></figure>
+        <figure class="s3"><img src="assets/sheets/collage-a.webp" width="1000" height="706" alt=""></figure>
+        <figure class="s2"><img src="assets/sheets/collage-d.webp" width="1000" height="706" alt=""></figure>
+        <figure class="s1"><img src="assets/sheets/collage-e.webp" width="1000" height="706" alt=""></figure>
       </div>
     </div>
     <div class="hero-under">
@@ -432,7 +443,7 @@ a{color:inherit}
           through plans and sections to a resolved set of drawings, including
           the frame that holds it up.</p>
       </div>
-      <div class="hero-count"><b id="hero-projects"></b>across three years of study</div>
+      <div class="hero-count"><b id="hero-sheets"></b>across five studio projects</div>
     </div>
   </div>
 </section>
@@ -496,7 +507,7 @@ a{color:inherit}
      the nav, the cards above and the footer ledger pick it up by themselves.
      Floor-plan sheets go last in each project.
      ══════════════════════════════════════════════════════════════════════ -->
-<section class="project" id="craft-site-b" data-name="Craft Centre B" data-year="2026" data-unit="Part">
+<section class="project" id="craft-site-b" data-name="Craft Centre B" data-year="2026">
   <div class="wrap project-head">
     <div class="pcode" data-reveal>CIVE5840M &middot; Design Studio 4.1 &middot; 2026</div>
     <h2 data-reveal style="transition-delay:.06s">Arts &amp; Craft Centre, Site B</h2>
@@ -516,37 +527,49 @@ a{color:inherit}
     <div class="wrap row-grid">
       <div class="copy">
         <div class="sheet-no" data-no></div>
-        <h3>The building</h3>
+        <h3>Arts &amp; craft centre</h3>
         <p>The curved form towers over the lower canopy, so the building has a clear front and a backdrop, even on a site that is open on all sides.</p>
       </div>
       <div class="board">
-        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site B &mdash; East facing view">
+        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site B &mdash; Arts &amp; craft centre">
           <div class="plate">
-            <div class="shot"><img src="assets/photos/craft-b-east-view.webp" width="1700" height="1198" loading="lazy" decoding="async" alt="East facing render of the timber and glass centre, with the textiles canopy in front and the Corn Exchange dome behind."></div>
-            <div class="tblock"><span class="n">East facing view</span><span class="r" data-tno></span></div>
+            <div class="shot"><img src="assets/sheets/sheet-b1.webp" width="2000" height="1412" loading="lazy" decoding="async" alt="Sheet: title, axonometric view, site map, three renders, form process and concept sketches."></div>
+            <div class="tblock"><span class="n">Arts &amp; Craft Centre, Site B</span><span class="r" data-tno></span></div>
           </div>
         </button>
       </div>
     </div>
     <div class="wrap gallery">
-      <div class="gallery-head"><span class="t">Images</span><span data-count></span></div>
-      <p class="gallery-note">The centre from two more corners of the site, and where it sits in the city.</p>
-      <div class="ggrid thirds">
-        <figure class="gfig span">
+      <div class="gallery-head"><span class="t">From this sheet</span><span data-count></span></div>
+      <p class="gallery-note">The centre from three corners of the site, where it sits in the city, and how the form was cut from a simple mass.</p>
+      <div class="ggrid detail">
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-b-east-view" data-cap="East facing view"><img src="assets/photos/craft-b-east-view.webp" width="1700" height="1198" loading="lazy" decoding="async" alt="East facing view, Site B"></button>
+          <figcaption><b>East facing view</b>The canopy in front, the Corn Exchange behind.</figcaption>
+        </figure>
+        <figure class="gfig">
           <button class="gshot" data-photo="craft-b-south-west-view" data-cap="South-west facing view"><img src="assets/photos/craft-b-south-west-view.webp" width="1700" height="1170" loading="lazy" decoding="async" alt="South-west facing view, Site B"></button>
-          <figcaption><b>South-west facing view</b>The glazed end of the weaving section raised above the brickwork.</figcaption>
+          <figcaption><b>South-west facing view</b>The glazed end of the weaving section above the brickwork.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-b-north-east-view" data-cap="North-east facing view"><img src="assets/photos/craft-b-north-east-view.webp" width="1083" height="1083" loading="lazy" decoding="async" alt="North-east facing view, Site B"></button>
-          <figcaption><b>North-east facing view</b>The timber pavilion and planting, with the canopy beyond.</figcaption>
+          <figcaption><b>North-east facing view</b>The timber pavilion and planting.</figcaption>
         </figure>
+      </div>
+      <div class="ggrid detail">
         <figure class="gfig">
           <button class="gshot" data-photo="craft-b-axonometric" data-cap="Axonometric view"><img src="assets/photos/craft-b-axonometric.webp" width="1400" height="1399" loading="lazy" decoding="async" alt="Axonometric view, Site B"></button>
-          <figcaption><b>Axonometric view</b>The proposal among its neighbours, with the Corn Exchange behind.</figcaption>
+          <figcaption><b>Axonometric view</b>Among its neighbours, by the Corn Exchange.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-b-site-map" data-cap="Site map"><img src="assets/photos/craft-b-site-map.webp" width="607" height="606" loading="lazy" decoding="async" alt="Site map, Site B"></button>
-          <figcaption><b>Site map</b>The plot in blue, at the eastern end of Leeds city centre.</figcaption>
+          <figcaption><b>Site map</b>The plot in blue, at the eastern end of the city centre.</figcaption>
+        </figure>
+      </div>
+      <div class="ggrid detail">
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-b-form-process" data-cap="Form process"><img src="assets/photos/craft-b-form-process.webp" width="1700" height="249" loading="lazy" decoding="async" alt="Form process, Site B"></button>
+          <figcaption><b>Form process</b>A simple mass, cut to a curve, separated into four, then detailed for each craft.</figcaption>
         </figure>
       </div>
     </div>
@@ -556,53 +579,55 @@ a{color:inherit}
     <div class="wrap row-grid">
       <div class="copy">
         <div class="sheet-no" data-no></div>
-        <h3>Form and four crafts</h3>
-        <p>The site&rsquo;s outline becomes a simple mass. It is cut to a curve, separated into four, then each part is detailed for its own craft.</p>
+        <h3>Crafts and services</h3>
+        <p>A tensile canopy for textiles, curved and patterned brick for ceramics, crossing beams for woodworking and interlaced slats for weaving.</p>
       </div>
       <div class="board">
-        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site B &mdash; Form process">
+        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site B &mdash; Crafts and services">
           <div class="plate">
-            <div class="shot"><img src="assets/photos/craft-b-form-process.webp" width="1700" height="249" loading="lazy" decoding="async" alt="Four-step form diagram: a simple mass, a curved cut, four separate volumes and the detailed design."></div>
-            <div class="tblock"><span class="n">Form process</span><span class="r" data-tno></span></div>
+            <div class="shot"><img src="assets/sheets/sheet-b3.webp" width="2000" height="1412" loading="lazy" decoding="async" alt="Sheet: renders and diagrams of the four craft sections, with lighting, servicing and ventilation strategies."></div>
+            <div class="tblock"><span class="n">Crafts and services</span><span class="r" data-tno></span></div>
           </div>
         </button>
       </div>
     </div>
     <div class="wrap gallery">
-      <div class="gallery-head"><span class="t">Images</span><span data-count></span></div>
-      <p class="gallery-note">A tensile canopy for textiles, curved and patterned brick for ceramics, crossing beams for woodworking and interlaced slats for weaving. Each diagram picks out its section in blue.</p>
-      <div class="ggrid">
+      <div class="gallery-head"><span class="t">From this sheet</span><span data-count></span></div>
+      <p class="gallery-note">Each craft has its own part of the building, picked out in blue on the diagram below it.</p>
+      <div class="ggrid detail">
         <figure class="gfig">
           <button class="gshot" data-photo="craft-b-textiles" data-cap="Textiles"><img src="assets/photos/craft-b-textiles.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Textiles, Site B"></button>
-          <figcaption><b>Textiles</b>A flowing canopy pulled up on five supports, with glass below so that it reads on its own.</figcaption>
+          <figcaption><b>Textiles</b>A flowing canopy pulled up on five supports.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-b-ceramics" data-cap="Ceramics"><img src="assets/photos/craft-b-ceramics.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Ceramics, Site B"></button>
           <figcaption><b>Ceramics</b>Slanted, curving walls in woven brick and tile.</figcaption>
         </figure>
         <figure class="gfig">
-          <button class="gshot" data-photo="craft-b-textiles-diagram" data-cap="Textiles diagram"><img src="assets/photos/craft-b-textiles-diagram.webp" width="1500" height="704" loading="lazy" decoding="async" alt="Textiles diagram, Site B"></button>
-          <figcaption><b>Textiles diagram</b>Set low in front of the curved form.</figcaption>
-        </figure>
-        <figure class="gfig">
-          <button class="gshot" data-photo="craft-b-ceramics-diagram" data-cap="Ceramics diagram"><img src="assets/photos/craft-b-ceramics-diagram.webp" width="1500" height="704" loading="lazy" decoding="async" alt="Ceramics diagram, Site B"></button>
-          <figcaption><b>Ceramics diagram</b>Below the weaving section, meeting the canopy.</figcaption>
-        </figure>
-        <figure class="gfig">
           <button class="gshot" data-photo="craft-b-woodworking" data-cap="Woodworking"><img src="assets/photos/craft-b-woodworking.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Woodworking, Site B"></button>
-          <figcaption><b>Woodworking</b>Crossing timber supports run along the curve and open into a sheltered pavilion.</figcaption>
+          <figcaption><b>Woodworking</b>Crossing timber supports open into a sheltered pavilion.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-b-weaving" data-cap="Weaving"><img src="assets/photos/craft-b-weaving.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Weaving, Site B"></button>
-          <figcaption><b>Weaving</b>Timber slats mirror at the ridge, so from most angles they read as a woven lattice.</figcaption>
+          <figcaption><b>Weaving</b>Timber slats that read as a woven lattice.</figcaption>
+        </figure>
+      </div>
+      <div class="ggrid detail">
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-b-textiles-diagram" data-cap="Textiles diagram"><img src="assets/photos/craft-b-textiles-diagram.webp" width="1500" height="704" loading="lazy" decoding="async" alt="Textiles diagram, Site B"></button>
+          <figcaption><b>Textiles diagram</b>Low, in front of the curved form.</figcaption>
+        </figure>
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-b-ceramics-diagram" data-cap="Ceramics diagram"><img src="assets/photos/craft-b-ceramics-diagram.webp" width="1500" height="704" loading="lazy" decoding="async" alt="Ceramics diagram, Site B"></button>
+          <figcaption><b>Ceramics diagram</b>Below weaving, meeting the canopy.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-b-woodworking-diagram" data-cap="Woodworking diagram"><img src="assets/photos/craft-b-woodworking-diagram.webp" width="1500" height="704" loading="lazy" decoding="async" alt="Woodworking diagram, Site B"></button>
-          <figcaption><b>Woodworking diagram</b>Reaching out towards the south of the site.</figcaption>
+          <figcaption><b>Woodworking diagram</b>Reaching towards the south.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-b-weaving-diagram" data-cap="Weaving diagram"><img src="assets/photos/craft-b-weaving-diagram.webp" width="1500" height="704" loading="lazy" decoding="async" alt="Weaving diagram, Site B"></button>
-          <figcaption><b>Weaving diagram</b>Sitting like a crown above the other three.</figcaption>
+          <figcaption><b>Weaving diagram</b>A crown above the other three.</figcaption>
         </figure>
       </div>
     </div>
@@ -612,22 +637,22 @@ a{color:inherit}
     <div class="wrap row-grid">
       <div class="copy">
         <div class="sheet-no" data-no></div>
-        <h3>Sections and interiors</h3>
-        <p>The lower two floors join the two forms. Inside, wide glazing keeps the historic buildings around the site in view.</p>
+        <h3>Sections and structure</h3>
+        <p>A light glulam frame sits on braced steel, set out on a grid that follows the curve. Inside, wide glazing keeps the historic buildings around the site in view.</p>
       </div>
       <div class="board">
-        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site B &mdash; South facing cross-section">
+        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site B &mdash; Sections and structure">
           <div class="plate">
-            <div class="shot"><img src="assets/photos/craft-b-section-south.webp" width="1206" height="600" loading="lazy" decoding="async" alt="South facing cross-section through the timber pavilion, the four main floors and the textiles canopy."></div>
-            <div class="tblock"><span class="n">South facing cross-section</span><span class="r" data-tno></span></div>
+            <div class="shot"><img src="assets/sheets/sheet-b4.webp" width="2000" height="1412" loading="lazy" decoding="async" alt="Sheet: structure and load diagrams, two interior renders, and west and east facing elevations."></div>
+            <div class="tblock"><span class="n">Sections and structure</span><span class="r" data-tno></span></div>
           </div>
         </button>
       </div>
     </div>
     <div class="wrap gallery">
-      <div class="gallery-head"><span class="t">Images</span><span data-count></span></div>
-      <p class="gallery-note">The two main interiors, then the building cut through and seen whole among its surroundings.</p>
-      <div class="ggrid">
+      <div class="gallery-head"><span class="t">From this sheet</span><span data-count></span></div>
+      <p class="gallery-note">The two main interiors, and the building seen whole among its surroundings.</p>
+      <div class="ggrid detail">
         <figure class="gfig">
           <button class="gshot" data-photo="craft-b-activity-space" data-cap="Activity space"><img src="assets/photos/craft-b-activity-space.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Activity space, Site B"></button>
           <figcaption><b>Activity space</b>A craft studio looking out to the Corn Exchange.</figcaption>
@@ -636,25 +661,15 @@ a{color:inherit}
           <button class="gshot" data-photo="craft-b-museum" data-cap="Museum"><img src="assets/photos/craft-b-museum.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Museum, Site B"></button>
           <figcaption><b>Museum</b>Sunk into the ground, so people passing can look down into it.</figcaption>
         </figure>
+      </div>
+      <div class="ggrid detail">
         <figure class="gfig">
-          <button class="gshot" data-photo="craft-b-section-east" data-cap="East facing cross-section"><img src="assets/photos/craft-b-section-east.webp" width="1800" height="588" loading="lazy" decoding="async" alt="East facing cross-section, Site B"></button>
-          <figcaption><b>East facing cross-section</b>All four floors around the northern stair.</figcaption>
-        </figure>
-        <figure class="gfig">
-          <button class="gshot" data-photo="craft-b-section-west" data-cap="West facing cross-section"><img src="assets/photos/craft-b-section-west.webp" width="1800" height="567" loading="lazy" decoding="async" alt="West facing cross-section, Site B"></button>
-          <figcaption><b>West facing cross-section</b>The upper floors under the sloping roof frame.</figcaption>
-        </figure>
-        <figure class="gfig">
-          <button class="gshot" data-photo="craft-b-section-north" data-cap="North facing cross-section"><img src="assets/photos/craft-b-section-north.webp" width="1800" height="531" loading="lazy" decoding="async" alt="North facing cross-section, Site B"></button>
-          <figcaption><b>North facing cross-section</b>The canopy beside the main curved form.</figcaption>
+          <button class="gshot" data-photo="craft-b-elevation-west" data-cap="West facing elevation"><img src="assets/photos/craft-b-elevation-west.webp" width="1800" height="516" loading="lazy" decoding="async" alt="West facing elevation, Site B"></button>
+          <figcaption><b>West facing elevation</b>The woodworking pavilion below the weaving section.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-b-elevation-east" data-cap="East facing elevation"><img src="assets/photos/craft-b-elevation-east.webp" width="1800" height="530" loading="lazy" decoding="async" alt="East facing elevation, Site B"></button>
           <figcaption><b>East facing elevation</b>The canopy drops low enough to keep the Corn Exchange in view.</figcaption>
-        </figure>
-        <figure class="gfig">
-          <button class="gshot" data-photo="craft-b-elevation-west" data-cap="West facing elevation"><img src="assets/photos/craft-b-elevation-west.webp" width="1800" height="516" loading="lazy" decoding="async" alt="West facing elevation, Site B"></button>
-          <figcaption><b>West facing elevation</b>The woodworking pavilion running below the weaving section.</figcaption>
         </figure>
       </div>
     </div>
@@ -665,33 +680,57 @@ a{color:inherit}
     <div class="wrap row-grid">
       <div class="copy">
         <div class="sheet-no" data-no></div>
-        <h3>Floor plans</h3>
+        <h3>Floor plans and cross-sections</h3>
         <p>Public space on the ground floor, with a museum and cafe. The three floors above are mainly craft studios and activity spaces.</p>
       </div>
       <div class="board">
-        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site B &mdash; Ground floor plan">
+        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site B &mdash; Floor plans and cross-sections">
           <div class="plate">
-            <div class="shot"><img src="assets/photos/craft-b-plan-ground.webp" width="1700" height="1700" loading="lazy" decoding="async" alt="Ground floor plan showing the museum, cafe, plant room and two foyers."></div>
-            <div class="tblock"><span class="n">Ground floor plan</span><span class="r" data-tno></span></div>
+            <div class="shot"><img src="assets/sheets/sheet-b2.webp" width="2000" height="1412" loading="lazy" decoding="async" alt="Sheet: four floor plans, fire escape plans and four cross-sections."></div>
+            <div class="tblock"><span class="n">Floor plans and cross-sections</span><span class="r" data-tno></span></div>
           </div>
         </button>
       </div>
     </div>
     <div class="wrap gallery">
-      <div class="gallery-head"><span class="t">Images</span><span data-count></span></div>
-      <p class="gallery-note">The plan narrows as it rises, and the canopy roof takes the place of the front rooms.</p>
-      <div class="ggrid thirds">
+      <div class="gallery-head"><span class="t">From this sheet</span><span data-count></span></div>
+      <p class="gallery-note">Four floors, then the building cut through in four directions.</p>
+      <div class="ggrid detail">
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-b-plan-ground" data-cap="Ground floor plan"><img src="assets/photos/craft-b-plan-ground.webp" width="1700" height="1700" loading="lazy" decoding="async" alt="Ground floor plan, Site B"></button>
+          <figcaption><b>Ground floor plan</b>Museum, cafe and two foyers.</figcaption>
+        </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-b-plan-first" data-cap="First floor plan"><img src="assets/photos/craft-b-plan-first.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="First floor plan, Site B"></button>
           <figcaption><b>First floor plan</b>Activity spaces, with a view down into the museum.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-b-plan-second" data-cap="Second floor plan"><img src="assets/photos/craft-b-plan-second.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Second floor plan, Site B"></button>
-          <figcaption><b>Second floor plan</b>Studios along the curve, above the canopy.</figcaption>
+          <figcaption><b>Second floor plan</b>Studios along the curve.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-b-plan-third" data-cap="Third floor plan"><img src="assets/photos/craft-b-plan-third.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Third floor plan, Site B"></button>
           <figcaption><b>Third floor plan</b>The top studio, under the ridge.</figcaption>
+        </figure>
+      </div>
+      <div class="ggrid detail">
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-b-section-south" data-cap="South facing cross-section"><img src="assets/photos/craft-b-section-south.webp" width="1206" height="600" loading="lazy" decoding="async" alt="South facing cross-section, Site B"></button>
+          <figcaption><b>South facing cross-section</b>Pavilion, main floors and canopy.</figcaption>
+        </figure>
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-b-section-east" data-cap="East facing cross-section"><img src="assets/photos/craft-b-section-east.webp" width="1800" height="588" loading="lazy" decoding="async" alt="East facing cross-section, Site B"></button>
+          <figcaption><b>East facing cross-section</b>All four floors around the northern stair.</figcaption>
+        </figure>
+      </div>
+      <div class="ggrid detail">
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-b-section-west" data-cap="West facing cross-section"><img src="assets/photos/craft-b-section-west.webp" width="1800" height="567" loading="lazy" decoding="async" alt="West facing cross-section, Site B"></button>
+          <figcaption><b>West facing cross-section</b>The upper floors under the sloping roof frame.</figcaption>
+        </figure>
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-b-section-north" data-cap="North facing cross-section"><img src="assets/photos/craft-b-section-north.webp" width="1800" height="531" loading="lazy" decoding="async" alt="North facing cross-section, Site B"></button>
+          <figcaption><b>North facing cross-section</b>The canopy beside the main curved form.</figcaption>
         </figure>
       </div>
     </div>
@@ -699,7 +738,7 @@ a{color:inherit}
 
 </section>
 
-<section class="project" id="craft-site-a" data-name="Craft Centre A" data-year="2026" data-unit="Part">
+<section class="project" id="craft-site-a" data-name="Craft Centre A" data-year="2026">
   <div class="wrap project-head">
     <div class="pcode" data-reveal>CIVE5840M &middot; Design Studio 4.1 &middot; 2026</div>
     <h2 data-reveal style="transition-delay:.06s">Arts &amp; Craft Centre, Site A</h2>
@@ -719,33 +758,37 @@ a{color:inherit}
     <div class="wrap row-grid">
       <div class="copy">
         <div class="sheet-no" data-no></div>
-        <h3>The building</h3>
+        <h3>Arts &amp; craft centre</h3>
         <p>Hemmed in by its neighbours, the centre opens up from within, around a route that runs between its two buildings.</p>
       </div>
       <div class="board">
-        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site A &mdash; North-west facing view">
+        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site A &mdash; Arts &amp; craft centre">
           <div class="plate">
-            <div class="shot"><img src="assets/photos/craft-a-north-west-view.webp" width="1700" height="1198" loading="lazy" decoding="async" alt="Dusk render of the canopied entrance between two brick buildings, with the timber section above."></div>
-            <div class="tblock"><span class="n">North-west facing view</span><span class="r" data-tno></span></div>
+            <div class="shot"><img src="assets/sheets/sheet-a1.webp" width="2000" height="1412" loading="lazy" decoding="async" alt="Sheet: title, site map, concept drawings, north-west and aerial renders, site diagram and structure."></div>
+            <div class="tblock"><span class="n">Arts &amp; Craft Centre, Site A</span><span class="r" data-tno></span></div>
           </div>
         </button>
       </div>
     </div>
     <div class="wrap gallery">
-      <div class="gallery-head"><span class="t">Images</span><span data-count></span></div>
-      <p class="gallery-note">The centre from above, and the plot it had to fit into.</p>
-      <div class="ggrid thirds">
+      <div class="gallery-head"><span class="t">From this sheet</span><span data-count></span></div>
+      <p class="gallery-note">The centre at dusk, and the plot it had to fit into.</p>
+      <div class="ggrid detail">
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-a-north-west-view" data-cap="North-west facing view"><img src="assets/photos/craft-a-north-west-view.webp" width="1700" height="1198" loading="lazy" decoding="async" alt="North-west facing view, Site A"></button>
+          <figcaption><b>North-west facing view</b>Canopies over the way in.</figcaption>
+        </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-a-aerial-view" data-cap="South-west aerial view"><img src="assets/photos/craft-a-aerial-view.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="South-west aerial view, Site A"></button>
-          <figcaption><b>South-west aerial view</b>The lattice wraps both buildings and joins them over the entrance.</figcaption>
+          <figcaption><b>South-west aerial view</b>The lattice joins both buildings.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-a-site-diagram" data-cap="Site diagram"><img src="assets/photos/craft-a-site-diagram.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Site diagram, Site A"></button>
-          <figcaption><b>Site diagram</b>The proposal in blue, filling the gap beside the Corn Exchange.</figcaption>
+          <figcaption><b>Site diagram</b>The proposal in blue.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-a-site-map" data-cap="Site map"><img src="assets/photos/craft-a-site-map.webp" width="607" height="606" loading="lazy" decoding="async" alt="Site map, Site A"></button>
-          <figcaption><b>Site map</b>The plot at the eastern end of Leeds city centre.</figcaption>
+          <figcaption><b>Site map</b>The eastern end of the city centre.</figcaption>
         </figure>
       </div>
     </div>
@@ -755,161 +798,101 @@ a{color:inherit}
     <div class="wrap row-grid">
       <div class="copy">
         <div class="sheet-no" data-no></div>
-        <h3>Textiles</h3>
-        <p>Curved like flowing fabric, with canopies that wrap around the building and shade the spaces inside and out.</p>
+        <h3>Textiles and weaving</h3>
+        <p>Canopies wrap the textiles section like flowing fabric. On the street front, a timber lattice is woven over three floors and arches over the way in.</p>
       </div>
       <div class="board">
-        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site A &mdash; Textiles section view">
+        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site A &mdash; Textiles and weaving">
           <div class="plate">
-            <div class="shot"><img src="assets/photos/craft-a-textiles.webp" width="1700" height="1700" loading="lazy" decoding="async" alt="Render of the curved, glazed textiles section with slatted roof openings and canopies."></div>
-            <div class="tblock"><span class="n">Textiles section view</span><span class="r" data-tno></span></div>
+            <div class="shot"><img src="assets/sheets/sheet-a3.webp" width="2000" height="1412" loading="lazy" decoding="async" alt="Sheet: textiles and weaving renders and diagrams, east building services, ventilation, sunlight and east elevation."></div>
+            <div class="tblock"><span class="n">Textiles and weaving</span><span class="r" data-tno></span></div>
           </div>
         </button>
       </div>
     </div>
     <div class="wrap gallery">
-      <div class="gallery-head"><span class="t">Images</span><span data-count></span></div>
-      <p class="gallery-note">The canopies hang from timber posts and steel cables, and make the southern entrance feel like a bazaar.</p>
-      <div class="ggrid">
+      <div class="gallery-head"><span class="t">From this sheet</span><span data-count></span></div>
+      <p class="gallery-note">The canopies make the southern entrance feel like a bazaar. The lattice gives privacy to the rooms behind the glass.</p>
+      <div class="ggrid detail">
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-a-textiles" data-cap="Textiles section view"><img src="assets/photos/craft-a-textiles.webp" width="1700" height="1700" loading="lazy" decoding="async" alt="Textiles section view, Site A"></button>
+          <figcaption><b>Textiles section view</b>Slatted openings bring in daylight.</figcaption>
+        </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-a-textiles-canopy" data-cap="Under the canopies"><img src="assets/photos/craft-a-textiles-canopy.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Under the canopies, Site A"></button>
           <figcaption><b>Under the canopies</b>The way in from the south.</figcaption>
         </figure>
         <figure class="gfig">
-          <button class="gshot" data-photo="craft-a-textiles-diagram" data-cap="Textiles diagram"><img src="assets/photos/craft-a-textiles-diagram.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Textiles diagram, Site A"></button>
-          <figcaption><b>Textiles diagram</b>The textiles section in blue.</figcaption>
+          <button class="gshot" data-photo="craft-a-weaving" data-cap="Weaving section view"><img src="assets/photos/craft-a-weaving.webp" width="1700" height="1359" loading="lazy" decoding="async" alt="Weaving section view, Site A"></button>
+          <figcaption><b>Weaving section view</b>The street front, wrapped like a basket.</figcaption>
         </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="row">
-    <div class="wrap row-grid">
-      <div class="copy">
-        <div class="sheet-no" data-no></div>
-        <h3>Weaving</h3>
-        <p>A timber lattice wraps the street front over three floors, like a basket, and arches over the way in.</p>
-      </div>
-      <div class="board">
-        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site A &mdash; Weaving section view">
-          <div class="plate">
-            <div class="shot"><img src="assets/photos/craft-a-weaving.webp" width="1700" height="1359" loading="lazy" decoding="async" alt="Street view of two curved buildings wrapped in a woven timber lattice, with an arched opening between them."></div>
-            <div class="tblock"><span class="n">Weaving section view</span><span class="r" data-tno></span></div>
-          </div>
-        </button>
-      </div>
-    </div>
-    <div class="wrap gallery">
-      <div class="gallery-head"><span class="t">Images</span><span data-count></span></div>
-      <p class="gallery-note">The lattice gives privacy to the rooms behind the glass, and comes down into planted beds as if it had grown from them.</p>
-      <div class="ggrid">
         <figure class="gfig">
           <button class="gshot" data-photo="craft-a-weaving-lattice" data-cap="Woven lattice"><img src="assets/photos/craft-a-weaving-lattice.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Woven lattice, Site A"></button>
-          <figcaption><b>Woven lattice</b>The lattice close up, where the two buildings meet.</figcaption>
+          <figcaption><b>Woven lattice</b>Where the two buildings meet.</figcaption>
+        </figure>
+      </div>
+      <div class="ggrid detail">
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-a-textiles-diagram" data-cap="Textiles diagram"><img src="assets/photos/craft-a-textiles-diagram.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Textiles diagram, Site A"></button>
+          <figcaption><b>Textiles diagram</b>Textiles in blue.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-a-weaving-diagram" data-cap="Weaving diagram"><img src="assets/photos/craft-a-weaving-diagram.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Weaving diagram, Site A"></button>
-          <figcaption><b>Weaving diagram</b>The weaving section in blue.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="row">
-    <div class="wrap row-grid">
-      <div class="copy">
-        <div class="sheet-no" data-no></div>
-        <h3>Woodworking</h3>
-        <p>Straight lines and heavy timber. The section rises a level above the rest and cantilevers out over the ceramics below.</p>
-      </div>
-      <div class="board">
-        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site A &mdash; Woodworking section view">
-          <div class="plate">
-            <div class="shot"><img src="assets/photos/craft-a-woodworking.webp" width="1700" height="1700" loading="lazy" decoding="async" alt="Render of the timber slats, cross beams and steel cables on the woodworking facade."></div>
-            <div class="tblock"><span class="n">Woodworking section view</span><span class="r" data-tno></span></div>
-          </div>
-        </button>
-      </div>
-    </div>
-    <div class="wrap gallery">
-      <div class="gallery-head"><span class="t">Images</span><span data-count></span></div>
-      <p class="gallery-note">Slats give shade and privacy, with gaps at the top for daylight and views across to the Corn Exchange.</p>
-      <div class="ggrid">
-        <figure class="gfig">
-          <button class="gshot" data-photo="craft-a-woodworking-overhang" data-cap="The overhang"><img src="assets/photos/craft-a-woodworking-overhang.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="The overhang, Site A"></button>
-          <figcaption><b>The overhang</b>Timber and glass projecting over the patterned brick.</figcaption>
-        </figure>
-        <figure class="gfig">
-          <button class="gshot" data-photo="craft-a-woodworking-diagram" data-cap="Woodworking diagram"><img src="assets/photos/craft-a-woodworking-diagram.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Woodworking diagram, Site A"></button>
-          <figcaption><b>Woodworking diagram</b>The woodworking section in blue.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="row">
-    <div class="wrap row-grid">
-      <div class="copy">
-        <div class="sheet-no" data-no></div>
-        <h3>Ceramics</h3>
-        <p>Deep red brick, familiar from the streets of Leeds, laid in a woven pattern below a cascading wall of tiles.</p>
-      </div>
-      <div class="board">
-        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site A &mdash; Ceramics section view">
-          <div class="plate">
-            <div class="shot"><img src="assets/photos/craft-a-ceramics.webp" width="1700" height="1700" loading="lazy" decoding="async" alt="Render of the curving patterned brick wall with strings of tiles cascading above it."></div>
-            <div class="tblock"><span class="n">Ceramics section view</span><span class="r" data-tno></span></div>
-          </div>
-        </button>
-      </div>
-    </div>
-    <div class="wrap gallery">
-      <div class="gallery-head"><span class="t">Images</span><span data-count></span></div>
-      <p class="gallery-note">The tiles hang in strings from the second floor to the first, and lightly shade the windows behind them.</p>
-      <div class="ggrid">
-        <figure class="gfig">
-          <button class="gshot" data-photo="craft-a-ceramics-alley" data-cap="Side alley"><img src="assets/photos/craft-a-ceramics-alley.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Side alley, Site A"></button>
-          <figcaption><b>Side alley</b>The brickwork carried round into the south-west alley.</figcaption>
-        </figure>
-        <figure class="gfig">
-          <button class="gshot" data-photo="craft-a-ceramics-diagram" data-cap="Ceramics diagram"><img src="assets/photos/craft-a-ceramics-diagram.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Ceramics diagram, Site A"></button>
-          <figcaption><b>Ceramics diagram</b>The ceramics section in blue.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="row">
-    <div class="wrap row-grid">
-      <div class="copy">
-        <div class="sheet-no" data-no></div>
-        <h3>Sections and elevations</h3>
-        <p>The east building sits level with its neighbours. The west building is one storey taller, just below the highest roof beside it.</p>
-      </div>
-      <div class="board">
-        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site A &mdash; South facing section">
-          <div class="plate">
-            <div class="shot"><img src="assets/photos/craft-a-section-south.webp" width="1700" height="1451" loading="lazy" decoding="async" alt="Section through both buildings and the route between them, with the Corn Exchange behind."></div>
-            <div class="tblock"><span class="n">South facing section</span><span class="r" data-tno></span></div>
-          </div>
-        </button>
-      </div>
-    </div>
-    <div class="wrap gallery">
-      <div class="gallery-head"><span class="t">Images</span><span data-count></span></div>
-      <p class="gallery-note">Each building cut along its length, then seen from outside.</p>
-      <div class="ggrid">
-        <figure class="gfig">
-          <button class="gshot" data-photo="craft-a-section-east" data-cap="East building section"><img src="assets/photos/craft-a-section-east.webp" width="1800" height="748" loading="lazy" decoding="async" alt="East building section, Site A"></button>
-          <figcaption><b>East building section</b>Three floors, with the canopies above.</figcaption>
-        </figure>
-        <figure class="gfig">
-          <button class="gshot" data-photo="craft-a-section-west" data-cap="West building section"><img src="assets/photos/craft-a-section-west.webp" width="1800" height="808" loading="lazy" decoding="async" alt="West building section, Site A"></button>
-          <figcaption><b>West building section</b>Four floors, with woodworking at the top.</figcaption>
+          <figcaption><b>Weaving diagram</b>Weaving in blue.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-a-elevation-east" data-cap="East elevation"><img src="assets/photos/craft-a-elevation-east.webp" width="1800" height="500" loading="lazy" decoding="async" alt="East elevation, Site A"></button>
           <figcaption><b>East elevation</b>Lattice at one end, canopies at the other.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap row-grid">
+      <div class="copy">
+        <div class="sheet-no" data-no></div>
+        <h3>Wood and ceramics</h3>
+        <p>Heavy timber rises a level above the rest and cantilevers out over deep red brick, laid in a woven pattern below a cascading wall of tiles.</p>
+      </div>
+      <div class="board">
+        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site A &mdash; Wood and ceramics">
+          <div class="plate">
+            <div class="shot"><img src="assets/sheets/sheet-a4.webp" width="2000" height="1412" loading="lazy" decoding="async" alt="Sheet: woodworking and ceramics renders and diagrams, cantilever section, west building services and west elevation."></div>
+            <div class="tblock"><span class="n">Wood and ceramics</span><span class="r" data-tno></span></div>
+          </div>
+        </button>
+      </div>
+    </div>
+    <div class="wrap gallery">
+      <div class="gallery-head"><span class="t">From this sheet</span><span data-count></span></div>
+      <p class="gallery-note">Slats shade the woodworking rooms. The brickwork below is familiar from the streets of Leeds, and wraps round into the alley.</p>
+      <div class="ggrid detail">
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-a-woodworking" data-cap="Woodworking section view"><img src="assets/photos/craft-a-woodworking.webp" width="1700" height="1700" loading="lazy" decoding="async" alt="Woodworking section view, Site A"></button>
+          <figcaption><b>Woodworking section view</b>Slats, cross beams and steel cables.</figcaption>
+        </figure>
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-a-woodworking-overhang" data-cap="The overhang"><img src="assets/photos/craft-a-woodworking-overhang.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="The overhang, Site A"></button>
+          <figcaption><b>The overhang</b>Timber projecting over patterned brick.</figcaption>
+        </figure>
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-a-ceramics" data-cap="Ceramics section view"><img src="assets/photos/craft-a-ceramics.webp" width="1700" height="1700" loading="lazy" decoding="async" alt="Ceramics section view, Site A"></button>
+          <figcaption><b>Ceramics section view</b>Strings of tiles above the brick.</figcaption>
+        </figure>
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-a-ceramics-alley" data-cap="Side alley"><img src="assets/photos/craft-a-ceramics-alley.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Side alley, Site A"></button>
+          <figcaption><b>Side alley</b>The brickwork carried round.</figcaption>
+        </figure>
+      </div>
+      <div class="ggrid detail">
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-a-woodworking-diagram" data-cap="Woodworking diagram"><img src="assets/photos/craft-a-woodworking-diagram.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Woodworking diagram, Site A"></button>
+          <figcaption><b>Woodworking diagram</b>Woodworking in blue.</figcaption>
+        </figure>
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-a-ceramics-diagram" data-cap="Ceramics diagram"><img src="assets/photos/craft-a-ceramics-diagram.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Ceramics diagram, Site A"></button>
+          <figcaption><b>Ceramics diagram</b>Ceramics in blue.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-a-elevation-west" data-cap="West elevation"><img src="assets/photos/craft-a-elevation-west.webp" width="1800" height="490" loading="lazy" decoding="async" alt="West elevation, Site A"></button>
@@ -924,33 +907,51 @@ a{color:inherit}
     <div class="wrap row-grid">
       <div class="copy">
         <div class="sheet-no" data-no></div>
-        <h3>Floor plans</h3>
+        <h3>Floor plans and elevations</h3>
         <p>Activity spaces on every level, with a cafe at street level to draw people in and a museum on the two floors above it.</p>
       </div>
       <div class="board">
-        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site A &mdash; Ground floor plan">
+        <button class="sheet" data-cap="Arts &amp; Craft Centre, Site A &mdash; Floor plans and elevations">
           <div class="plate">
-            <div class="shot"><img src="assets/photos/craft-a-plan-ground.webp" width="1700" height="1700" loading="lazy" decoding="async" alt="Ground floor plan of two curving buildings with a route between them, showing the cafe, lobbies and activity spaces."></div>
-            <div class="tblock"><span class="n">Ground floor plan</span><span class="r" data-tno></span></div>
+            <div class="shot"><img src="assets/sheets/sheet-a2.webp" width="2000" height="1412" loading="lazy" decoding="async" alt="Sheet: four floor plans, fire strategy, structural elevations and three building sections."></div>
+            <div class="tblock"><span class="n">Floor plans and elevations</span><span class="r" data-tno></span></div>
           </div>
         </button>
       </div>
     </div>
     <div class="wrap gallery">
-      <div class="gallery-head"><span class="t">Images</span><span data-count></span></div>
-      <p class="gallery-note">Four levels in the west building and three in the east.</p>
-      <div class="ggrid thirds">
+      <div class="gallery-head"><span class="t">From this sheet</span><span data-count></span></div>
+      <p class="gallery-note">Four levels in the west building and three in the east, then both buildings cut through.</p>
+      <div class="ggrid detail">
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-a-plan-ground" data-cap="Ground floor plan"><img src="assets/photos/craft-a-plan-ground.webp" width="1700" height="1700" loading="lazy" decoding="async" alt="Ground floor plan, Site A"></button>
+          <figcaption><b>Ground floor plan</b>The route between the two buildings.</figcaption>
+        </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-a-plan-first" data-cap="First floor plan"><img src="assets/photos/craft-a-plan-first.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="First floor plan, Site A"></button>
           <figcaption><b>First floor plan</b>The museum and activity spaces.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-a-plan-second" data-cap="Second floor plan"><img src="assets/photos/craft-a-plan-second.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Second floor plan, Site A"></button>
-          <figcaption><b>Second floor plan</b>The two buildings joined by the lattice.</figcaption>
+          <figcaption><b>Second floor plan</b>Joined by the lattice.</figcaption>
         </figure>
         <figure class="gfig">
           <button class="gshot" data-photo="craft-a-plan-third" data-cap="Third floor plan"><img src="assets/photos/craft-a-plan-third.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Third floor plan, Site A"></button>
-          <figcaption><b>Third floor plan</b>Woodworking, above the roofs of the rest.</figcaption>
+          <figcaption><b>Third floor plan</b>Woodworking, above the other roofs.</figcaption>
+        </figure>
+      </div>
+      <div class="ggrid detail">
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-a-section-south" data-cap="South facing section"><img src="assets/photos/craft-a-section-south.webp" width="1700" height="1451" loading="lazy" decoding="async" alt="South facing section, Site A"></button>
+          <figcaption><b>South facing section</b>Through both buildings.</figcaption>
+        </figure>
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-a-section-east" data-cap="East building section"><img src="assets/photos/craft-a-section-east.webp" width="1800" height="748" loading="lazy" decoding="async" alt="East building section, Site A"></button>
+          <figcaption><b>East building section</b>Three floors, with the canopies above.</figcaption>
+        </figure>
+        <figure class="gfig">
+          <button class="gshot" data-photo="craft-a-section-west" data-cap="West building section"><img src="assets/photos/craft-a-section-west.webp" width="1800" height="808" loading="lazy" decoding="async" alt="West building section, Site A"></button>
+          <figcaption><b>West building section</b>Four floors, with woodworking at the top.</figcaption>
         </figure>
       </div>
     </div>
@@ -1425,10 +1426,8 @@ a{color:inherit}
   projects.forEach(function (proj) {
     var rows = proj.querySelectorAll(".row");
     var total = rows.length;
-    /* projects shown as single images rather than A1 sheets say "Part" */
-    var unit = proj.getAttribute("data-unit") || "Sheet";
     Array.prototype.forEach.call(rows, function (row, i) {
-      var label = unit + " " + (i + 1) + " of " + total;
+      var label = "Sheet " + (i + 1) + " of " + total;
       var no = row.querySelector("[data-no]");
       var tno = row.querySelector("[data-tno]");
       if (no) no.textContent = label;
@@ -1436,8 +1435,7 @@ a{color:inherit}
       var count = row.querySelector("[data-count]");
       if (count) {
         var n = row.querySelectorAll(".gfig").length;
-        var noun = unit === "Part" ? " image" : " drawing";
-        count.textContent = n + noun + (n === 1 ? "" : "s");
+        count.textContent = n + (n === 1 ? " drawing" : " drawings");
       }
       var btn = row.querySelector(".sheet");
       if (btn) btn.setAttribute("data-cap",
@@ -1456,7 +1454,7 @@ a{color:inherit}
       d.innerHTML = "<span></span><span class='v'></span>";
       d.firstChild.textContent = name;
       var yr = proj.getAttribute("data-year");
-      d.lastChild.textContent = (yr ? yr + " · " : "") + total + " " + unit.toLowerCase() + "s";
+      d.lastChild.textContent = (yr ? yr + " · " : "") + total + " sheets";
       ledger.appendChild(d);
     }
   });
@@ -1464,7 +1462,14 @@ a{color:inherit}
   /* ── gallery layout: column count from the image count, and very wide
         drawings span the grid, so no row ends on an orphan ─────────────── */
   Array.prototype.forEach.call(document.querySelectorAll(".ggrid"), function (grid) {
-    if (grid.classList.contains("thirds")) return;   /* a set of three, laid out in CSS */
+    /* a detail row: small images on one line at a shared height, whatever their shape */
+    if (grid.classList.contains("detail")) {
+      Array.prototype.forEach.call(grid.querySelectorAll(".gfig"), function (fig) {
+        var img = fig.querySelector("img");
+        fig.style.setProperty("--ratio", (img.getAttribute("width") / img.getAttribute("height")).toFixed(4));
+      });
+      return;
+    }
     var figs = Array.prototype.slice.call(grid.querySelectorAll(".gfig"));
     var named = grid.querySelector(".gfig[data-lead]");   /* a chosen focal image */
     var small = grid.querySelector(".gfig[data-small]");  /* one played down */
@@ -1497,9 +1502,9 @@ a{color:inherit}
     if (small && flow.indexOf(small) > -1) grid.classList.add("uneven");
   });
 
-  /* total projects, for the line under the name */
-  var projectCount = document.getElementById("hero-projects");
-  if (projectCount) projectCount.textContent = projects.length + " projects";
+  /* total sheets, for the line under the name */
+  var sheetCount = document.getElementById("hero-sheets");
+  if (sheetCount) sheetCount.textContent = document.querySelectorAll(".row").length + " sheets";
 
   /* ── the name rises on load ─────────────────────────────────────────── */
   var hero = document.getElementById("hero");
